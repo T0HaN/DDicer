@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VTT - Виртуальный Игровой Стол</title>
+    
+    <!-- Подключаем стили -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Konva.js для работы с Canvas -->
+    <script src="https://unpkg.com/konva@9/konva.min.js"></script>
+    
+    <!-- Dice Roller для бросков кубиков -->
+    <script src="https://cdn.jsdelivr.net/npm/@dice-roller/rpg-dice-roller@5.3.0/dist/bundle.min.js"></script>
+</head>
+<body>
+    <!-- Модальное окно для ввода ника -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h2>Добро пожаловать в VTT</h2>
+            <p>Введите ваш никнейм:</p>
+            <input type="text" id="nickname-input" placeholder="Ваш ник" maxlength="20">
+            <button id="join-btn">Войти в комнату</button>
+        </div>
+    </div>
+
+    <!-- Основной интерфейс (скрыт до входа) -->
+    <div id="main-interface" class="hidden">
+        <!-- Левая панель: игровое поле -->
+        <div class="game-area">
+            <div id="canvas-container"></div>
+        </div>
+        
+        <!-- Правая панель: чат и игроки -->
+        <div class="sidebar">
+            <!-- Список игроков -->
+            <div class="players-panel">
+                <h3>Игроки</h3>
+                <ul id="players-list"></ul>
+            </div>
+            
+            <!-- Чат -->
+            <div class="chat-panel">
+                <h3>Чат</h3>
+                <div id="chat-history"></div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Сообщение или /r 2d6+3">
+                    <button id="send-btn">➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключаем клиентский скрипт -->
+    <script src="app.js"></script>
+</body>
+</html>
